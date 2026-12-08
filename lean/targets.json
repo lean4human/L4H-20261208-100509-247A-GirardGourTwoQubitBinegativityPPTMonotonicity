@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100509-247A-GirardGourTwoQubitBinegativityPPTMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ be a two-qubit density matrix. Write $\\Gamma=\\mathrm{id}_A\\otimes T_B$ for transposition on the second qubit in the computational basis. For a Hermitian matrix $X$, write $X_-$ for its positive semidefinite negative part, with $X=X_+-X_-$. The binegativity is\n\n$$\nN_2(\\rho)=\\operatorname{Tr}\\bigl[(\\Gamma(\\rho))_-\\bigr]+2\\operatorname{Tr}\\bigl[(\\Gamma((\\Gamma(\\rho))_-))_-\\bigr].\n$$\n\nGirard and Gour conjectured that $N_2(\\mathcal E(\\rho))\\le N_2(\\rho)$ for every such $\\rho$ and every deterministic PPT channel $\\mathcal E$ from two qubits to two qubits. Does this inequality hold?",
+          "title": "Girard–Gour Conjecture on Deterministic PPT Monotonicity of Two-Qubit Binegativity",
+          "value": "This asks whether the computable two-qubit binegativity can increase under deterministic PPT processing, which includes the product-Kraus channels arising from one-way LOCC."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 为两量子比特密度矩阵，$\\Gamma=\\mathrm{id}_A\\otimes T_B$ 表示在计算基下对第二个量子比特做部分转置。对厄米矩阵 $X$，记 $X_-$ 为半正定的负部，满足 $X=X_+-X_-$。双负性定义为\n\n$$\nN_2(\\rho)=\\operatorname{Tr}\\bigl[(\\Gamma(\\rho))_-\\bigr]+2\\operatorname{Tr}\\bigl[(\\Gamma((\\Gamma(\\rho))_-))_-\\bigr].\n$$\n\nGirard 和 Gour 猜想，对每个这样的 $\\rho$ 及每个从两量子比特到两量子比特的确定性 PPT 通道 $\\mathcal E$，都有 $N_2(\\mathcal E(\\rho))\\le N_2(\\rho)$。该不等式是否成立？",
+          "title": "Girard–Gour 两量子比特双负性的确定性 PPT 单调性猜想",
+          "value": "本题考察可计算的两量子比特双负性是否会在确定性 PPT 处理中增大。此类处理包含单向 LOCC 所产生的乘积 Kraus 通道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark W. Girard",
+          "Gilad Gour"
+        ],
+        "locator": "arXiv:1701.02724v3. Introduction, p. 1, Eq. (1) and paragraphs #p4.2–#p4.3, including the displayed inequality. This entry concerns the PPT clause.",
+        "path": "README.md",
+        "prior_credit": "Girard and Gour posed the PPT monotonicity conjecture in the cited version on numerical evidence. TrureTuring formalized a finite one-way LOCC counterexample and documented that partial-transpose conjugation changes each product Kraus operator to the product with Bob’s factor entrywise conjugated. The PPT refutation uses that same counterexample.",
+        "revision": "a3cfe1f88c1f29c3aa69a12bc163b6328b2faf40",
+        "sha256": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6"
+      },
+      "state": "preparing",
+      "target_digest": "10f38fe076b071f6cc4627a255dd66736c9201a83fce6e2dcb5b8334da650519"
+    }
+  }
 }
