@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank-deficient states, including pure and separable states, are included.",
+      "clause": "two-qubit-density-domain",
+      "conclusion": "The state domain is exactly that of the two-qubit conjecture.",
+      "definitions": "Finite indices Fin 2 × Fin 2 realize the tensor-product computational basis. IsDensity is matrix positive semidefiniteness together with trace one.",
+      "dependencies": "Mathlib Matrix.PosSemidef and Matrix.trace.",
+      "hypotheses": "The density hypothesis imposes positive semidefiniteness and normalization. Output matrices have the same two-qubit type.",
+      "nonvacuity": "The pinned counterexample uses a normalized mixture of the product state |00⟩ and the Bell state |ψ⁺⟩.",
+      "quantifiers": "The first binder ranges over all complex matrices indexed by two qubits on each axis.",
+      "scope_and_credit": "Girard and Gour, v3 p. 1, #p4.2–#p4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=l the entry stays the same. The identity matrix is fixed.",
+      "clause": "second-qubit-partial-transpose",
+      "conclusion": "The entry permutation realizes Γ and preserves Hermiticity. It is a complex-linear involution.",
+      "definitions": "The entry at ((i,j),(k,l)) is read from ((i,l),(k,j)), transposing only the Bob indices.",
+      "dependencies": "The independent Lean check identifies the frozen definition with pinned partialTransposeB by rfl.",
+      "hypotheses": "Both subsystem indices have two elements. This map acts on the entire complex matrix space.",
+      "nonvacuity": "The off-diagonal entries of the Bell-state component move into the 00,11 block under Γ.",
+      "quantifiers": "The definition applies at every row (i,j) and column (k,l).",
+      "scope_and_credit": "Girard and Gour, v3 p. 1, #p3.1 and Eq. (1), and Rains v2 §II for the subsystem convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If Γρ is positive semidefinite, its negative part vanishes and both terms are zero.",
+      "clause": "binegativity-two-traces",
+      "conclusion": "The two real parts of the traces equal the real traces in Eq. (1).",
+      "definitions": "Mathlib's CFC negative part applies max(-x,0) to the spectrum. The second term repeats partial transpose and negative part and carries coefficient two.",
+      "dependencies": "Mathlib Hermitian functional calculus and negative part. The frozen function is definitionally equal to the upstream function.",
+      "hypotheses": "A density matrix is Hermitian. Complete positivity preserves positivity, and partial transpose preserves Hermiticity. Both negative parts are positive semidefinite.",
+      "nonvacuity": "The pinned witness has strictly larger N₂ at the output than at the input.",
+      "quantifiers": "The same function is used on the input and the deterministic output.",
+      "scope_and_credit": "Girard and Gour, v3 p. 1, Eq. (1) and #p4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity channel satisfies the conditions. The amplification at size zero in Mathlib is vacuous.",
+      "clause": "deterministic-ppt-channel",
+      "conclusion": "The definition recovers Rains's completely positive, trace-preserving PPT operations for the specified dimensions.",
+      "definitions": "The first bundled completely positive map supplies complex linearity for E. The trace condition applies on all matrices. The second bundled map supplies complete positivity for Γ ∘ E ∘ Γ.",
+      "dependencies": "Mathlib CompletelyPositiveMap and CStarMatrix, local Kraus completeness and cyclicity of trace.",
+      "hypotheses": "The channel maps two qubits to two qubits. Its output state is positive by the size-one amplification and has trace one by trace preservation.",
+      "nonvacuity": "For the counterexample, the original product Kraus sum and the sum with Bob's factors entrywise conjugated are both completely positive. Local completeness gives trace preservation.",
+      "quantifiers": "The target ranges over all maps E satisfying the stated three conditions. Both bundled maps agree pointwise on every matrix. Complete positivity covers each finite matrix amplification.",
+      "scope_and_credit": "Girard and Gour v3 #p4.3 and reference [22], E. M. Rains, quant-ph/0008047v2 §II and Eq. (4.13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. The identity channel attains it for any density matrix.",
+      "clause": "deterministic-ppt-inequality",
+      "conclusion": "N₂(Eρ) ≤ N₂(ρ), exactly the displayed conjectured inequality for the PPT channel class.",
+      "definitions": "The output is E ρ, with any measurement outcomes discarded.",
+      "dependencies": "The Lean source uses the same density predicate and binegativity definition as the fixed TrureTuring counterexample.",
+      "hypotheses": "The only input-state and operation hypotheses are IsDensity and IsPPTChannel.",
+      "nonvacuity": "The independently compiled wishpool_disproof uses the pinned finite one-way LOCC witness and formalizes its PPT property.",
+      "quantifiers": "Every two-qubit density matrix and every deterministic two-qubit PPT channel are quantified universally.",
+      "scope_and_credit": "Mark W. Girard and Gilad Gour pose the conjecture in v3. Sazim and Awasthi later restate it. The pinned TrureTuring result provides the strict increase.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83ad25c0af4f6726957cd891a7ab969ef830c1d91cc3e576ea262fd1e875b0bb",
+  "repository": "lean4human/L4H-20261208-100509-247A-GirardGourTwoQubitBinegativityPPTMonotonicity",
+  "reviewer_operation": "site-review-GBrjtqVWmSeNnN5MLoYnPyjJdq4_MhdsOTIeHP6eRnI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v3 text states the two-qubit input and output, defines the two negative-part trace terms, and asks whether the displayed nonincrease holds for every PPT channel. The English and Chinese statements and the frozen Lean file retain all these conditions, with trace preservation and the two complete-positivity conditions furnished by the cited Rains definition. The v3 arXiv version note withdraws the proof that appeared in v1 and v2, and v3 presents the assertion as a conjecture. The finite one-way LOCC and average LOCC questions use different operation predicates. The bound questions and the larger-system question have their own mathematical scope. The later TrureTuring witness refutes this exact frozen target via a separately compiled, fully formal product-Kraus bridge.",
+  "source_digest": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6",
+  "target_id": "proposition"
+}

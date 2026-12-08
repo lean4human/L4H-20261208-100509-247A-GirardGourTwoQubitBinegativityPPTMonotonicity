@@ -24,6 +24,30 @@
           "value": "本题考察可计算的两量子比特双负性是否会在确定性 PPT 处理中增大。此类处理包含单向 LOCC 所产生的乘积 Kraus 通道。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank-deficient states and equality are allowed. PPT inputs have zero binegativity and remain PPT under the channel.",
+        "correspondence": {
+          "conclusion": "N₂(E(ρ)) ≤ N₂(ρ) for the unconditional output.",
+          "correspondence": "The fixed v3 text states the two-qubit input and output, defines the two negative-part trace terms, and asks whether the displayed nonincrease holds for every PPT channel. The English and Chinese statements and the frozen Lean file retain all these conditions, with trace preservation and the two complete-positivity conditions furnished by the cited Rains definition. The v3 arXiv version note withdraws the proof that appeared in v1 and v2, and v3 presents the assertion as a conjecture. The finite one-way LOCC and average LOCC questions use different operation predicates. The bound questions and the larger-system question have their own mathematical scope. The later TrureTuring witness refutes this exact frozen target via a separately compiled, fully formal product-Kraus bridge.",
+          "definitions": "Density matrices, Bob partial transpose, the two negative-part trace terms, and PPT channels in Rains's sense.",
+          "hypotheses": "Arbitrary two-qubit density input and any CPTP map to two qubits for which partial-transpose conjugation is completely positive.",
+          "reviewer": "site-review-GBrjtqVWmSeNnN5MLoYnPyjJdq4_MhdsOTIeHP6eRnI",
+          "scope": "The two-qubit deterministic PPT clause of the introduction.",
+          "source_statement": "Mark W. Girard and Gilad Gour, arXiv:1701.02724v3, p. 1, Eq. (1), #p4.2, the displayed inequality #S0.Ex3 and #p4.3. Reference [22] is Rains, quant-ph/0008047v2, §II p. 3 and §IV p. 10 Eq. (4.13)."
+        },
+        "dependencies": "Frozen Mathlib CP maps, Hermitian functional calculus, and matrix order. The separate refutation imports the pinned TrureTuring module and verifies its PPT witness via the two product Kraus representations.",
+        "domains": "Complex 4×4 matrices with rows and columns indexed by Fin 2 × Fin 2. Each amplification indexed by Fin k must preserve positivity.",
+        "evidence": {
+          "audit_sha256": "6c478a488eaf1bb55c6bab780161a3ccfdcdab8d6d02f005959a251d8d27844c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83ad25c0af4f6726957cd891a7ab969ef830c1d91cc3e576ea262fd1e875b0bb"
+        },
+        "nonvacuity": "The identity channel and product-state densities satisfy the hypotheses. A pinned nontrivial finite product Kraus channel gives a strict-increase witness.",
+        "preparer": "site-publication-a3cfe1f88c1f29c3aa69a12bc163b6328b2faf40",
+        "reviewer": "site-review-GBrjtqVWmSeNnN5MLoYnPyjJdq4_MhdsOTIeHP6eRnI",
+        "source_sha256": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6",
+        "target_digest": "10f38fe076b071f6cc4627a255dd66736c9201a83fce6e2dcb5b8334da650519"
+      },
       "source": {
         "authors": [
           "Mark W. Girard",
@@ -35,7 +59,7 @@
         "revision": "a3cfe1f88c1f29c3aa69a12bc163b6328b2faf40",
         "sha256": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10f38fe076b071f6cc4627a255dd66736c9201a83fce6e2dcb5b8334da650519"
     }
   }

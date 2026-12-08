@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both the input and the output Hilbert spaces are $\\mathbb C^2\\otimes\\mathbb C^2$. The state satisfies $\\rho\\succeq 0$ and $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "two-qubit-density-domain",
+      "lean_fragment": "def BinegativityPPT.IsDensity (ρ : TwoQubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Gamma=\\mathrm{id}_A\\otimes T_B$ for transposition on the second qubit in the computational basis.",
+      "id": "second-qubit-partial-transpose",
+      "lean_fragment": "def BinegativityPPT.partialTranspose (ρ : TwoQubitMatrix) : TwoQubitMatrix :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Hermitian matrix $X$, write $X_-$ for its positive semidefinite negative part, with $X=X_+-X_-$. The binegativity is\n\n$$\nN_2(\\rho)=\\operatorname{Tr}\\bigl[(\\Gamma(\\rho))_-\\bigr]+2\\operatorname{Tr}\\bigl[(\\Gamma((\\Gamma(\\rho))_-))_-\\bigr].\n$$",
+      "id": "binegativity-two-traces",
+      "lean_fragment": "noncomputable def BinegativityPPT.binegativity (ρ : TwoQubitMatrix) : ℝ :=\n  ((partialTranspose ρ)⁻).trace.re +\n    2 * ((partialTranspose ((partialTranspose ρ)⁻))⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A PPT channel is a complex-linear map $\\mathcal E\\colon M_4(\\mathbb C)\\to M_4(\\mathbb C)$ that is completely positive and trace preserving and for which $\\Gamma\\circ\\mathcal E\\circ\\Gamma$ is completely positive. Complete positivity requires $\\mathrm{id}_{M_k(\\mathbb C)}\\otimes\\mathcal E$ to preserve positive semidefiniteness for every positive integer $k$. The inequality concerns the output state with outcomes discarded.",
+      "id": "deterministic-ppt-channel",
+      "lean_fragment": "def BinegativityPPT.IsPPTChannel (E : TwoQubitMatrix → TwoQubitMatrix) : Prop :=\n  (∃ F : TwoQubitMatrix →CP TwoQubitMatrix, ∀ X, F X = E X) ∧\n    (∀ X, (E X).trace = X.trace) ∧\n    (∃ G : TwoQubitMatrix →CP TwoQubitMatrix,\n      ∀ X, G X = partialTranspose (E (partialTranspose X)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Girard and Gour conjectured that $N_2(\\mathcal E(\\rho))\\le N_2(\\rho)$ for every such $\\rho$ and every deterministic PPT channel $\\mathcal E$ from two qubits to two qubits. Does this inequality hold?",
+      "id": "deterministic-ppt-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ρ : BinegativityPPT.TwoQubitMatrix, BinegativityPPT.IsDensity ρ →\n    ∀ E, BinegativityPPT.IsPPTChannel E →\n      BinegativityPPT.binegativity (E ρ) ≤ BinegativityPPT.binegativity ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a3cfe1f88c1f29c3aa69a12bc163b6328b2faf40",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete-positivity and trace-preservation conditions explicitly and records the conjectured comparison of the input and unconditional output.",
+      "credit": "Mark W. Girard and Gilad Gour posed the conjecture in arXiv:1701.02724v3 (2017). E. M. Rains supplies the channel convention. The later pinned TrureTuring result supplies the strict-increase example.",
+      "motivation": "Girard and Gour asked whether their computable two-qubit entanglement quantity decreases under deterministic PPT processing.",
+      "statement": "Let $\\rho$ be a two-qubit density matrix. Write $\\Gamma=\\mathrm{id}_A\\otimes T_B$ for transposition on the second qubit in the computational basis. For a Hermitian matrix $X$, write $X_-$ for its positive semidefinite negative part, with $X=X_+-X_-$. The binegativity is\n\n$$\nN_2(\\rho)=\\operatorname{Tr}\\bigl[(\\Gamma(\\rho))_-\\bigr]+2\\operatorname{Tr}\\bigl[(\\Gamma((\\Gamma(\\rho))_-))_-\\bigr].\n$$\n\nGirard and Gour conjectured that $N_2(\\mathcal E(\\rho))\\le N_2(\\rho)$ for every such $\\rho$ and every deterministic PPT channel $\\mathcal E$ from two qubits to two qubits. Does this inequality hold?",
+      "title": "Girard–Gour Conjecture on Deterministic PPT Monotonicity of Two-Qubit Binegativity"
+    },
+    "zh": {
+      "contribution": "形式化目标明确写出完全正性与保迹条件，并比较输入态及丢弃结果后的输出态。",
+      "credit": "Mark W. Girard 与 Gilad Gour 于 2017 年在 arXiv:1701.02724v3 提出猜想。通道约定来自 E. M. Rains。固定版本的 TrureTuring 声明给出严格增加的反例。",
+      "motivation": "Girard 和 Gour 询问，可计算的两量子比特双负性在确定性 PPT 操作下是否总不增加。",
+      "statement": "设 $\\rho$ 为两量子比特密度矩阵，$\\Gamma=\\mathrm{id}_A\\otimes T_B$ 表示在计算基下对第二个量子比特做部分转置。对厄米矩阵 $X$，记 $X_-$ 为半正定的负部，满足 $X=X_+-X_-$。双负性定义为\n\n$$\nN_2(\\rho)=\\operatorname{Tr}\\bigl[(\\Gamma(\\rho))_-\\bigr]+2\\operatorname{Tr}\\bigl[(\\Gamma((\\Gamma(\\rho))_-))_-\\bigr].\n$$\n\nGirard 和 Gour 猜想，对每个这样的 $\\rho$ 及每个从两量子比特到两量子比特的确定性 PPT 通道 $\\mathcal E$，都有 $N_2(\\mathcal E(\\rho))\\le N_2(\\rho)$。该不等式是否成立？",
+      "title": "Girard–Gour 两量子比特双负性的确定性 PPT 单调性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100509-247A-GirardGourTwoQubitBinegativityPPTMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Rank-deficient states and equality are allowed. PPT inputs have zero binegativity and remain PPT under the channel.",
+    "correspondence": {
+      "conclusion": "N₂(E(ρ)) ≤ N₂(ρ) for the unconditional output.",
+      "correspondence": "The fixed v3 text states the two-qubit input and output, defines the two negative-part trace terms, and asks whether the displayed nonincrease holds for every PPT channel. The English and Chinese statements and the frozen Lean file retain all these conditions, with trace preservation and the two complete-positivity conditions furnished by the cited Rains definition. The v3 arXiv version note withdraws the proof that appeared in v1 and v2, and v3 presents the assertion as a conjecture. The finite one-way LOCC and average LOCC questions use different operation predicates. The bound questions and the larger-system question have their own mathematical scope. The later TrureTuring witness refutes this exact frozen target via a separately compiled, fully formal product-Kraus bridge.",
+      "definitions": "Density matrices, Bob partial transpose, the two negative-part trace terms, and PPT channels in Rains's sense.",
+      "hypotheses": "Arbitrary two-qubit density input and any CPTP map to two qubits for which partial-transpose conjugation is completely positive.",
+      "reviewer": "site-review-GBrjtqVWmSeNnN5MLoYnPyjJdq4_MhdsOTIeHP6eRnI",
+      "scope": "The two-qubit deterministic PPT clause of the introduction.",
+      "source_statement": "Mark W. Girard and Gilad Gour, arXiv:1701.02724v3, p. 1, Eq. (1), #p4.2, the displayed inequality #S0.Ex3 and #p4.3. Reference [22] is Rains, quant-ph/0008047v2, §II p. 3 and §IV p. 10 Eq. (4.13)."
+    },
+    "dependencies": "Frozen Mathlib CP maps, Hermitian functional calculus, and matrix order. The separate refutation imports the pinned TrureTuring module and verifies its PPT witness via the two product Kraus representations.",
+    "domains": "Complex 4×4 matrices with rows and columns indexed by Fin 2 × Fin 2. Each amplification indexed by Fin k must preserve positivity.",
+    "nonvacuity": "The identity channel and product-state densities satisfy the hypotheses. A pinned nontrivial finite product Kraus channel gives a strict-increase witness.",
+    "preparer": "site-publication-a3cfe1f88c1f29c3aa69a12bc163b6328b2faf40",
+    "reviewer": "site-review-GBrjtqVWmSeNnN5MLoYnPyjJdq4_MhdsOTIeHP6eRnI",
+    "source_sha256": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6",
+    "target_digest": "10f38fe076b071f6cc4627a255dd66736c9201a83fce6e2dcb5b8334da650519"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark W. Girard",
+      "Gilad Gour"
+    ],
+    "locator": "arXiv:1701.02724v3. Introduction, p. 1, Eq. (1) and paragraphs #p4.2–#p4.3, including the displayed inequality. This entry concerns the PPT clause.",
+    "path": "README.md",
+    "prior_credit": "Girard and Gour posed the PPT monotonicity conjecture in the cited version on numerical evidence. TrureTuring formalized a finite one-way LOCC counterexample and documented that partial-transpose conjugation changes each product Kraus operator to the product with Bob’s factor entrywise conjugated. The PPT refutation uses that same counterexample.",
+    "revision": "a3cfe1f88c1f29c3aa69a12bc163b6328b2faf40",
+    "sha256": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6"
+  },
+  "source_digest": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6",
+  "sources": {
+    "README.md": {
+      "sha256": "18c31511b29f69ed59d535197dcb1eacaad9a8a61807e70203842d28ebeffee6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.Matrix.HermitianFunctionalCalculus\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\nabbrev BinegativityPPT.TwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\nopen BinegativityPPT\n\n/-- Transposition on the second qubit in the computational basis. -/\ndef BinegativityPPT.partialTranspose (ρ : TwoQubitMatrix) : TwoQubitMatrix :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)\n\ndef BinegativityPPT.IsDensity (ρ : TwoQubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def BinegativityPPT.binegativity (ρ : TwoQubitMatrix) : ℝ :=\n  ((partialTranspose ρ)⁻).trace.re +\n    2 * ((partialTranspose ((partialTranspose ρ)⁻))⁻).trace.re\n\nopen scoped CStarAlgebra Matrix.Norms.L2Operator in\n/-- A PPT channel is completely positive and trace preserving, and\npartial transpose before and after it gives a completely positive map. -/\ndef BinegativityPPT.IsPPTChannel (E : TwoQubitMatrix → TwoQubitMatrix) : Prop :=\n  (∃ F : TwoQubitMatrix →CP TwoQubitMatrix, ∀ X, F X = E X) ∧\n    (∀ X, (E X).trace = X.trace) ∧\n    (∃ G : TwoQubitMatrix →CP TwoQubitMatrix,\n      ∀ X, G X = partialTranspose (E (partialTranspose X)))\n\n/-- Girard and Gour's deterministic PPT monotonicity conjecture for two qubits. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : BinegativityPPT.TwoQubitMatrix, BinegativityPPT.IsDensity ρ →\n    ∀ E, BinegativityPPT.IsPPTChannel E →\n      BinegativityPPT.binegativity (E ρ) ≤ BinegativityPPT.binegativity ρ\n",
+    "state": "preparing",
+    "target_digest": "10f38fe076b071f6cc4627a255dd66736c9201a83fce6e2dcb5b8334da650519"
+  },
+  "target_id": "proposition"
+}
